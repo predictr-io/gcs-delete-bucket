@@ -1,0 +1,27 @@
+name: 'GCS Delete Bucket'
+description: 'Delete GCS buckets - DESTRUCTIVE ACTION'
+author: 'predictr-io'
+
+branding:
+  icon: 'trash-2'
+  color: 'red'
+
+inputs:
+  # Required parameters
+  bucket-name:
+    description: 'GCS bucket name to delete'
+    required: true
+
+  # Optional parameters
+  force-delete:
+    description: 'If "true", delete all objects and versions before deleting bucket (default: "false")'
+    required: false
+    default: 'false'
+
+outputs:
+  deleted:
+    description: 'Whether the bucket was successfully deleted ("true" or "false")'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'
